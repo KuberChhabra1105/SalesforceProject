@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Student Manager" icon-name="utility:students">
+        <div class="slds-m-around_medium">
+            <lightning-input label="Student Name" value={name} onchange={handleName}></lightning-input>
+            <lightning-input label="Email" value={email} onchange={handleEmail}></lightning-input>
+            <lightning-input label="Course" value={course} onchange={handleCourse}></lightning-input>
+            <lightning-button variant="brand" label="Add Student" onclick={createStudent} class="slds-m-top_small"></lightning-button>
+        </div>
+
+        <template if:true={students}>
+            <table class="slds-table slds-table_bordered slds-m-around_medium">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={students} for:item="student">
+                        <tr key={student.Id}>
+                            <td>{student.Name}</td>
+                            <td>{student.Email__c}</td>
+                            <td>{student.Course__c}</td>
+                            <td>
+                                <lightning-button variant="destructive" label="Delete" data-id={student.Id} onclick={deleteStudent}></lightning-button>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+    </lightning-card>
+</template>

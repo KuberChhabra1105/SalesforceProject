@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Counter App" icon-name="utility:count">
+        <div class="slds-m-around_medium">
+            <p class="slds-text-heading_large">Count: {count}</p>
+            <lightning-button variant="brand" label="Increase" onclick={handleIncrease}></lightning-button>
+            <lightning-button variant="destructive" label="Decrease" onclick={handleDecrease} class="slds-m-left_small"></lightning-button>
+            <lightning-button variant="neutral" label="Reset" onclick={handleReset} class="slds-m-left_small"></lightning-button>
+        </div>
+    </lightning-card>
+</template>
